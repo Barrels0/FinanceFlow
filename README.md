@@ -1,7 +1,7 @@
 # 💰 FinanceFlow - Gestão Financeira Multi-usuário
 
 <p align="center">
-  <a href="https://financelowndnickolas.streamlit.app/" target="_blank">
+  <a href="https://financeflownickolas.streamlit.app/" target="_blank">
     <img src="https://img.shields.io/badge/🔴_ACESSAR_PROJETO_ONLINE-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Acessar Projeto Online">
   </a>
 </p>
