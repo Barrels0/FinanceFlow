@@ -121,6 +121,42 @@ else:
                     st.warning("⚠️ Preencha a descrição e digite um valor maior que zero!")
 
         st.divider()
+        with st.expander("Atualizar informação registrada"):
+            id = st.number_input("Digite o ID do registro que você deseja atualizar:")
+            opcao = st.selectbox(
+                "Escolha o que você deseja alterar:",
+                ["Descrição", "valor", "tipo", "categoria","data"]
+            )
+            if opcao == 'Descrição':
+                opcao = 'descricao'
+
+            if opcao == 'descricao':
+                resposta = st.text_input("Descrição do Gasto/Ganho")
+            elif opcao == 'valor':
+                resposta = st.number_input("Valor (R$)", min_value=0.0, format="%.2f")
+            elif opcao == 'tipo':
+                resposta = st.selectbox("Tipo", ["Despesa", "Receita"])
+            elif opcao == 'categoria':
+                resposta = st.selectbox("Categoria", ["Alimentação", "Moradia", "Salário", "Lazer", "Investimentos"])
+            else:
+                resposta = st.date_input("Data")
+            confirm = st.button("Salvar alteração", use_container_width=True)
+
+            if confirm:
+                cursor.execute(f"UPDATE transacoes SET {opcao} = ? WHERE id = ?",(resposta,id,))
+                conexao.commit()
+                st.rerun()
+            
+        st.divider()
+        with st.expander("Deletar informação"):
+            id = st.number_input("Digite o ID do registro que você deseja excluir:")
+            delet = st.button("Deletar transação", use_container_width=True) #o streamlit não permite 2 botões com a mesma label
+            if delet:
+                cursor.execute("DELETE FROM transacoes WHERE id=?",(id,))
+                conexao.commit()
+                st.rerun()
+
+        st.divider()
 
         query = "SELECT * FROM transacoes WHERE usuario_id = ?"
         df = pd.read_sql_query(query, conexao, params=(st.session_state["usuario_id"],))
@@ -147,7 +183,7 @@ else:
                 st.info("ℹ️ Nenhuma despesa cadastrada para gerar o gráfico.")
                 
             st.subheader("📋 Histórico de Transações")
-            st.dataframe(df[["descricao", "valor", "tipo", "categoria", "data"]], use_container_width=True, hide_index=True)
+            st.dataframe(df[["id","descricao", "valor", "tipo", "categoria", "data"]], use_container_width=True, hide_index=True)
 
         else:
             col1.metric("🟢 Total Receitas", "R$ 0,00")
